@@ -56,7 +56,7 @@ stack-starter my-app --react --node --pm npm
 | TypeScript API | Express + TypeScript | `stack-starter api --node --ts` |
 | Full-stack app | React or HTML frontend + Express backend | `stack-starter app --react --node` |
 
-**Additional capabilities:** Interactive questions, `frontend` / `backend` / `fullstack` presets, configurable backend port, npm/yarn/pnpm selection, and optional Git initialization.
+**Additional capabilities:** Interactive questions, `frontend` / `backend` / `fullstack` presets, configurable backend port, npm/yarn/pnpm selection, optional Git initialization, and a generated `GLOBAL-TOOLS.md` environment inventory.
 
 ## How scaffolding works
 
@@ -190,6 +190,12 @@ my-app/
 ```
 
 For TypeScript Express projects, the server includes `src/index.ts` and `tsconfig.json`, with scripts for development, compilation, and running the compiled output.
+
+## Global tool inventory
+
+Every generated project includes `GLOBAL-TOOLS.md`, a snapshot of the machine-level development tools detected during scaffolding. It records Node.js, npm, the selected package manager, Git, and globally installed npm packages with their versions. The report intentionally omits installation paths.
+
+This is an inventory only: stack-starter-cli installs application dependencies locally inside the generated `client/` and/or `server/` folders. It does not install global packages. The report is a point-in-time snapshot and can be refreshed manually with `npm list --global --depth=0`.
 
 ## Package managers
 

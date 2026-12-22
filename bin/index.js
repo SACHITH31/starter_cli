@@ -8,6 +8,7 @@ const { execSync } = require("child_process");
 const packageJson = require("../package.json");
 const { createSystemHelpers } = require("./system-helpers");
 const { createQuestions } = require("./questions");
+const { writeGlobalToolsReport } = require("./global-tools");
 
 // ------------------------------------------------
 // HELP / VERSION
@@ -544,6 +545,16 @@ Git commit skipped because git user.name or user.email is not configured.
       } catch {
         console.log("\nGit initialization failed.");
       }
+    }
+
+    // ------------------------------------------------
+    // GLOBAL TOOL INVENTORY
+    // ------------------------------------------------
+    try {
+      writeGlobalToolsReport(projectPath, { packageManager: answers.packageManager, shell });
+      console.log("Global tool inventory written to GLOBAL-TOOLS.md.");
+    } catch (error) {
+      console.warn("\\nCould not write GLOBAL-TOOLS.md:", error.message);
     }
 
     // ------------------------------------------------

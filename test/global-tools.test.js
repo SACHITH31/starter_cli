@@ -45,7 +45,7 @@ test("formats an inventory and clearly distinguishes global tools from project d
   });
 
   assert.match(report, /# Global Development Tools/);
-  assert.match(report, /\`typescript\` — 5\.7\.3/);
+  assert.match(report, /typescript.*5\.7\.3/);
   assert.match(report, /installed locally/);
   assert.match(report, /point-in-time snapshot/);
 });

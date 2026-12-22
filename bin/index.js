@@ -554,7 +554,7 @@ Git commit skipped because git user.name or user.email is not configured.
       writeGlobalToolsReport(projectPath, { packageManager: answers.packageManager, shell });
       console.log("Global tool inventory written to GLOBAL-TOOLS.md.");
     } catch (error) {
-      console.warn("\\nCould not write GLOBAL-TOOLS.md:", error.message);
+      console.warn("\nCould not write GLOBAL-TOOLS.md:", error.message);
     }
 
     // ------------------------------------------------
